@@ -7,7 +7,7 @@
       {
         "id": "PP",
         "seats": 136,
-        "pct": 32.3,
+        "pct": 32.4,
         "color": "#4a7fae"
       },
       {
@@ -19,23 +19,23 @@
       {
         "id": "Vox",
         "seats": 50,
-        "pct": 15.6,
+        "pct": 15.7,
         "color": "#76975a"
       },
       {
         "id": "FA",
         "seats": 10,
-        "pct": 4.6,
+        "pct": 4.7,
         "color": "#b0597f"
       },
       {
         "id": "Altri",
         "seats": 37,
-        "pct": 15.2,
+        "pct": 15.1,
         "color": "#aaa59a"
       }
     ]
   },
-  "updated": "2026-11-29T22:03:20+01:00",
-  "scrutinized": 59.42
+  "updated": "2026-11-29T22:07:52+01:00",
+  "scrutinized": 62.4
 }
