@@ -12,7 +12,7 @@
       },
       {
         "id": "PSOE",
-        "seats": 116,
+        "seats": 115,
         "pct": 28.9,
         "color": "#b5453f"
       },
@@ -30,12 +30,12 @@
       },
       {
         "id": "Altri",
-        "seats": 37,
+        "seats": 38,
         "pct": 14.3,
         "color": "#aaa59a"
       }
     ]
   },
-  "updated": "2026-11-29T23:03:49+01:00",
-  "scrutinized": 93.28
+  "updated": "2026-11-29T23:07:36+01:00",
+  "scrutinized": 93.96
 }
