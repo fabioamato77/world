@@ -221,6 +221,10 @@ def main():
     for c in ("congress", "senate"):
         if c in out: out[c].pop("_assegnati", None)
 
+    # Dati identici all'ultima scrittura (ora esclusa): non riscrivere, cosi' git non vede modifiche
+    strip = lambda d: {k: v for k, v in d.items() if k != "updated"}
+    if vecchio and strip(vecchio) == strip(out) and not a.dry_run and not a.inspect:
+        print("invariato"); return
     testo = json.dumps(out, ensure_ascii=False, indent=2)
     if a.dry_run or a.inspect:
         print(testo); 
