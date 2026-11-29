@@ -17,4 +17,10 @@ jobs:
           if [ ! -f spagna-data.json ]; then echo "Nessun dato ancora: niente da salvare"; exit 0; fi
           git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
           git add spagna-data.json
-          git diff --cached --quiet || (git commit -m "dati: aggiornamento" && git push)
+          git diff --cached --quiet && { echo "Dati invariati"; exit 0; }
+          git commit -m "dati: aggiornamento"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs -q && git push -q && exit 0
+            sleep 3
+          done
+          exit 1
