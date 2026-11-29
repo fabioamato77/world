@@ -6,7 +6,7 @@
     "parties": [
       {
         "id": "PP",
-        "seats": 136,
+        "seats": 135,
         "pct": 33.0,
         "color": "#4a7fae"
       },
@@ -18,7 +18,7 @@
       },
       {
         "id": "Vox",
-        "seats": 51,
+        "seats": 52,
         "pct": 16.1,
         "color": "#76975a"
       },
@@ -31,11 +31,11 @@
       {
         "id": "Altri",
         "seats": 38,
-        "pct": 14.3,
+        "pct": 14.2,
         "color": "#aaa59a"
       }
     ]
   },
-  "updated": "2026-11-29T23:12:09+01:00",
-  "scrutinized": 95.02
+  "updated": "2026-11-29T23:15:10+01:00",
+  "scrutinized": 95.5
 }
