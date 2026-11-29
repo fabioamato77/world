@@ -7,7 +7,7 @@
       {
         "id": "PP",
         "seats": 136,
-        "pct": 32.5,
+        "pct": 32.6,
         "color": "#4a7fae"
       },
       {
@@ -31,11 +31,11 @@
       {
         "id": "Altri",
         "seats": 37,
-        "pct": 14.9,
+        "pct": 14.8,
         "color": "#aaa59a"
       }
     ]
   },
-  "updated": "2026-11-29T22:15:25+01:00",
-  "scrutinized": 70.41
+  "updated": "2026-11-29T22:19:12+01:00",
+  "scrutinized": 72.72
 }
