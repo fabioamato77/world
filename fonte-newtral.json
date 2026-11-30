@@ -1,5 +1,5 @@
 {
-  "_nota": "Il banner non mostra più il Senato: qui si legge solo il Congresso.",
+  "_nota": "Congresso con TUTTI i partiti (modo_partiti=tutti). Il Senato non e' nel banner.",
   "congreso": {
     "url": "https://newtral-datos.github.io/GENERALES-29N-VIZ/data/resultados29n.json",
     "file": "",
@@ -73,5 +73,31 @@
     "Vox": [
       "Vox"
     ]
-  }
+  },
+  "modo_partiti": "tutti",
+  "alias_id": {
+    "EH Bildu": "Bildu",
+    "JxCAT - JUNTS": "Junts",
+    "EAJ-PNV": "PNV",
+    "Compromís (+3)": "Compromis",
+    "CCa": "CC",
+    "U.P.N.": "UPN",
+    "PODEMOS": "Podemos",
+    "SUMAR": "Sumar"
+  },
+  "etichette": {
+    "ADELANTE ANDALUCÍA": "Adelante",
+    "SALF": "SALF",
+    "D21": "D21"
+  },
+  "affluenza": {
+    "url": "https://newtral-datos.github.io/GENERALES-29N-VIZ/data/participacion29n.json",
+    "percorso_pct": "nacional.participacionPct",
+    "percorso_prev": "nacional.participacionPctAnterior"
+  },
+  "altri_percorso": "nacional.otros.pctVotos",
+  "ora_percorso": [
+    "nacional.fecha",
+    "nacional.horaTotalizacion"
+  ]
 }
