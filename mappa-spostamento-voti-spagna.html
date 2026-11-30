@@ -178,6 +178,12 @@ function titleText(){
   return cur.label+": quota di voti 2026";
 }
 var NATIONAL={PP:[32.95,33.06],PSOE:[28.88,31.68],Vox:[16.1,12.38],DX:[49.05,45.44]};
+function sendHeight(){
+  try{
+    var w=document.querySelector(".wrap"),h=Math.ceil(w.getBoundingClientRect().height);
+    if(h&&h!==sendHeight.last){sendHeight.last=h;parent.postMessage({elezioniBanner:true,mapHeight:h},"*")}
+  }catch(e){}
+}
 function render(){
   if(mode==="share"&&cur.id!=="win"){SHAREMAX=Math.max.apply(null,Object.keys(PROV).map(function(c){var r=val(c,cur,"share");return r?r.v:0}))}
   document.getElementById("title").textContent=titleText();
@@ -194,7 +200,7 @@ function render(){
   document.getElementById("note").textContent=note;
   document.getElementById("modes").hidden=!(cur.shift);
   paint();
-  try{parent.postMessage({elezioniBanner:true,mapHeight:document.documentElement.scrollHeight},"*")}catch(e){}
+  sendHeight();
 }
 function tabs(){
   var t=document.getElementById("tabs");
@@ -240,6 +246,9 @@ svg.addEventListener("mouseleave",function(){tip.style.display="none"});
 svg.addEventListener("click",function(e){var el=e.target.closest("[data-c]");if(el)showDetail(el.getAttribute("data-c"))});
 document.getElementById("cols").addEventListener("click",function(e){var el=e.target.closest("[data-c]");if(el)showDetail(el.getAttribute("data-c"))});
 buildMap();tabs();render();
+window.addEventListener("load",sendHeight);window.addEventListener("resize",sendHeight);
+if(window.ResizeObserver){new ResizeObserver(sendHeight).observe(document.querySelector(".wrap"))}
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(sendHeight)}
 </script>
 </body>
 </html>
