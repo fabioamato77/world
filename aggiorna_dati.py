@@ -165,6 +165,52 @@ def costruisci(tot, colori, totale, maggioranza, ordine=None, pct=None):
         parties.append(d)
     return {"total": totale, "majority": maggioranza, "parties": parties}
 
+import colorsys
+
+def attenua(hexcol, fisso=None):
+    """Colore Newtral -> tono meno brillante, coerente con la palette del banner."""
+    m = re.fullmatch(r"#?([0-9a-fA-F]{6})", str(hexcol or "").strip())
+    if not m: return "#aaa59a"
+    n = int(m.group(1), 16)
+    r, g, b = ((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255
+    h, l, sat = colorsys.rgb_to_hls(r, g, b)
+    sat = sat * 0.55
+    l = min(max(l, 0.40), 0.62)
+    r, g, b = colorsys.hls_to_rgb(h, l, sat)
+    return "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
+
+
+def dato(obj, percorso):
+    try: return num(scendi(obj, percorso))
+    except (KeyError, IndexError, TypeError, ValueError): return None
+
+
+def tutti_i_partiti(dati, blocco, cfg):
+    """Un elemento per partito (con seggi o voti), senza raggruppare."""
+    try: lst = scendi(dati, blocco["percorso"])
+    except (KeyError, IndexError, TypeError, ValueError): return []
+    campi = {"nome": "siglas", "seggi": "escanos", "pct": "pctVotos", "prev": "escanosAnterior",
+             "lado": "lado", "colore": "color", "concurre": "concurre", **cfg.get("campi", {})}
+    alias, etich, fissi = cfg.get("alias_id", {}), cfg.get("etichette", {}), cfg.get("colori", {})
+    out = []
+    for r in lst:
+        if r.get(campi["concurre"]) is False: continue
+        sig = str(r.get(campi["nome"]))
+        seggi, pct = num(r.get(campi["seggi"])) or 0, num(r.get(campi["pct"]))
+        if not seggi and not (pct and pct > 0): continue
+        pid = alias.get(sig, sig)
+        d = {"id": pid}
+        if sig in etich: d["label"] = etich[sig]
+        d["seats"] = int(seggi)
+        if pct is not None: d["pct"] = round(pct, 2)
+        prev = num(r.get(campi["prev"]))
+        if prev is not None: d["prev"] = int(prev)
+        if r.get(campi["lado"]) in (1, 2): d["lado"] = r.get(campi["lado"])
+        d["color"] = fissi.get(pid) or attenua(r.get(campi["colore"]))
+        out.append(d)
+    out.sort(key=lambda d: (-d["seats"], -(d.get("pct") or 0)))
+    return out
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -187,6 +233,35 @@ def main():
         except Exception as e:
             log.append(f"{parola}: fonte non raggiungibile ({e})"); continue
         if dati is None:
+            continue
+        if cfg.get("modo_partiti") == "tutti" and chiave == "congress":
+            parties = tutti_i_partiti(dati, blocco, cfg)
+            if a.inspect:
+                print(f"== {parola}: {len(parties)} partiti")
+                for d in parties: print("  ", d)
+            somma = sum(d["seats"] for d in parties)
+            if not parties:
+                log.append(f"{parola}: nessun partito riconosciuto"); continue
+            if cfg["totali"][chiave] and somma > cfg["totali"][chiave]:
+                log.append(f"{parola}: somma seggi {somma} > totale, scarto"); continue
+            out[chiave] = {"total": cfg["totali"][chiave], "majority": cfg["maggioranza"][chiave], "parties": parties}
+            ap_ = cfg.get("altri_percorso")
+            if ap_ and dato(dati, ap_) is not None: out[chiave]["others_pct"] = dato(dati, ap_)
+            if scr is None: scr = cerca_scrutinio(dati, cfg["scrutinio"].get("percorso", ""))
+            aff = cfg.get("affluenza", {})
+            tp = dato(dati, aff["percorso_pct"]) if aff.get("percorso_pct") else None
+            tprev = None
+            if aff.get("url") or aff.get("file"):
+                try: tprev = dato(leggi(aff, http), aff.get("percorso_prev", ""))
+                except Exception: tprev = None
+            if tp is not None:
+                out["turnout"] = {"pct": tp, **({"prev": tprev} if tprev is not None else {})}
+            fh = cfg.get("ora_percorso")
+            if fh:
+                try:
+                    dd, hh = scendi(dati, fh[0]), scendi(dati, fh[1])
+                    if dd and hh: out["_ora_fonte"] = f"{dd}T{hh}:00+01:00"
+                except Exception: pass
             continue
         path, righe = estrai(dati, blocco, parola)
         if a.inspect:
@@ -216,7 +291,7 @@ def main():
         print("NESSUN AGGIORNAMENTO: ancora nessun seggio assegnato e 0% scrutinato", file=sys.stderr); sys.exit(0)
     if "senate" not in out and vecchio.get("senate"):
         out["senate"] = vecchio["senate"]          # tiene l'ultimo dato buono del Senato
-    out["updated"] = datetime.now(timezone(timedelta(hours=1))).isoformat(timespec="seconds")
+    out["updated"] = out.pop("_ora_fonte", None) or datetime.now(timezone(timedelta(hours=1))).isoformat(timespec="seconds")
     out["scrutinized"] = scr if scr is not None else vecchio.get("scrutinized")
     for c in ("congress", "senate"):
         if c in out: out[c].pop("_assegnati", None)
