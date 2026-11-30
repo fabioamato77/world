@@ -101,7 +101,19 @@ var METRICS=[
 var cur=METRICS[0], mode="shift", selected=null;
 var BINS=[-6,-3,-1,1,3,6];
 var GAIN=["#bfe3dc","#6dbfb1","#1b8f80"], LOSS=["#f0c9b4","#df9467","#b4501f"], NEUT="#e7e3d9";
+var POS=["#d9efea","#b3e0d8","#86cdc1","#55b5a6","#2d9686","#126b5f"], NEG=["#f6dccb","#efc0a2","#e49d73","#d07644","#b4501f","#8a3a12"];
+var SC={type:"div"};
+function computeScale(){
+  var vals=[],any=false;
+  Object.keys(PROV).forEach(function(c){var r=val(c,cur,"shift");if(r){any=true;if(c!=="51"&&c!=="52")vals.push(r.d)}});
+  var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+  SC={type:"div",any:any,mn:mn,mx:mx};
+  if(vals.length&&mn>=0)SC.type="pos"; else if(vals.length&&mx<=0)SC.type="neg";
+}
+function stepIdx(a){var edges=[1,2,3,4,6],i=0;while(i<edges.length&&a>=edges[i])i++;return i}
 function binColor(v){
+  if(SC.type==="pos"){return v<0?LOSS[1]:POS[stepIdx(v)]}
+  if(SC.type==="neg"){return v>0?GAIN[1]:NEG[stepIdx(-v)]}
   if(v<=BINS[0])return LOSS[2]; if(v<=BINS[1])return LOSS[1]; if(v<=BINS[2])return LOSS[0];
   if(v<BINS[3])return NEUT; if(v<BINS[4])return GAIN[0]; if(v<BINS[5])return GAIN[1]; return GAIN[2];
 }
@@ -161,7 +173,14 @@ function legendHtml(){
     return '<div class="legend">'+Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).map(function(s){return '<span><i style="background:'+cl[s]+'"></i>'+s+' · '+cnt[s]+'</span>'}).join("")+'</div>';
   }
   if(mode==="shift"){
-    var labs=["< −6","−6 / −3","−3 / −1","−1 / +1","+1 / +3","+3 / +6","> +6"],cols=[LOSS[2],LOSS[1],LOSS[0],NEUT,GAIN[0],GAIN[1],GAIN[2]];
+    var labs,cols;
+    if(SC.type==="pos"){labs=["0 / +1","+1 / +2","+2 / +3","+3 / +4","+4 / +6","> +6"];cols=POS.slice();
+      var neg=Object.keys(PROV).some(function(c){var r=val(c,cur,"shift");return r&&r.d<0});
+      if(neg){labs.push("in calo");cols.push(LOSS[1])}}
+    else if(SC.type==="neg"){labs=["0 / −1","−1 / −2","−2 / −3","−3 / −4","−4 / −6","< −6"];cols=NEG.slice();
+      var pos=Object.keys(PROV).some(function(c){var r=val(c,cur,"shift");return r&&r.d>0});
+      if(pos){labs.push("in crescita");cols.push(GAIN[1])}}
+    else{labs=["< −6","−6 / −3","−3 / −1","−1 / +1","+1 / +3","+3 / +6","> +6"];cols=[LOSS[2],LOSS[1],LOSS[0],NEUT,GAIN[0],GAIN[1],GAIN[2]]}
     return '<div class="legend">'+labs.map(function(l,i){return '<span><i style="background:'+cols[i]+'"></i>'+l+'</span>'}).join("")+'</div><div class="gl" style="margin-top:2px"><span>punti percentuali rispetto al 2023</span></div>';
   }
   return '<div class="grad" style="background:linear-gradient(90deg,'+mix("#f4efe4",cur.color,.12)+','+cur.color+')"></div><div class="gl"><span>0%</span><span>'+fmt(SHAREMAX)+'%</span></div>';
@@ -171,8 +190,11 @@ function listsHtml(){
   var rows=[];Object.keys(PROV).forEach(function(c){var r=val(c,cur,"shift");if(r&&c!=="51"&&c!=="52")rows.push({n:PROV[c].n,d:r.d,c:c})});
   rows.sort(function(a,b){return b.d-a.d});
   function li(r,cls){return '<div class="rk" data-c="'+r.c+'"><span>'+r.n+'</span><b class="'+cls+'">'+sgn(r.d)+'</b></div>'}
-  var up=rows.slice(0,5).map(function(r){return li(r,"up")}).join(""), dn=rows.slice(-5).reverse().map(function(r){return li(r,"dn")}).join("");
-  return '<div><h3>Dove cresce di più</h3>'+up+'</div><div><h3>Dove cala di più</h3>'+dn+'</div>';
+  var top=rows.slice(0,5), bot=rows.slice(-5).reverse();
+  var topH=top.length&&top[0].d>0?"Dove cresce di più":"Dove cala di meno";
+  var botH=bot.length&&bot[0].d>=0?"Dove cresce di meno":"Dove cala di più";
+  function cls(r){return r.d>0?"up":r.d<0?"dn":""}
+  return '<div><h3>'+topH+'</h3>'+top.map(function(r){return li(r,cls(r))}).join("")+'</div><div><h3>'+botH+'</h3>'+bot.map(function(r){return li(r,cls(r))}).join("")+'</div>';
 }
 function titleText(){
   if(cur.id==="win")return "Il partito più votato in ogni provincia";
@@ -187,6 +209,7 @@ function sendHeight(){
   }catch(e){}
 }
 function render(){
+  if(cur.id!=="win"&&cur.shift)computeScale();
   if(mode==="share"&&cur.id!=="win"){SHAREMAX=Math.max.apply(null,Object.keys(PROV).map(function(c){var r=val(c,cur,"share");return r?r.v:0}))}
   document.getElementById("title").textContent=titleText();
   var nat="";
