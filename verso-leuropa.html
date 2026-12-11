@@ -1,0 +1,153 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ucraina e Unione europea: la timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: due corsie su un asse del tempo. A sinistra il negoziato con l'Ue, a destra le inchieste. Sotto, lo stato dei cluster e le richieste di Bruxelles. */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--fg:#14181E;--muted:#5A6270;--line:#D3D7DE;--tint:#FFFFFF;--eu:#14181E;
+--c-M:#C98A00;--c-D:#C0344B;--c-F:#17808A;--c-T:#7C57C2;--c-C:#2E69D6;--c-X:#5A6270;
+--font-display:'Fraunces',Georgia,serif;--font-body:'IBM Plex Sans',system-ui,sans-serif;--font-data:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1217;--surface:#151A21;--fg:#E6E9ED;--muted:#9AA3B0;--line:#29303A;--tint:#1C222B;--eu:#E6E9ED;--c-M:#F0B429;--c-D:#F0687D;--c-F:#3FC1CC;--c-T:#A98BF0;--c-C:#6B9CFF;--c-X:#9AA3B0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1217;--surface:#151A21;--fg:#E6E9ED;--muted:#9AA3B0;--line:#29303A;--tint:#1C222B;--eu:#E6E9ED;--c-M:#F0B429;--c-D:#F0687D;--c-F:#3FC1CC;--c-T:#A98BF0;--c-C:#6B9CFF;--c-X:#9AA3B0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{font-family:var(--font-data);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.back{font-family:var(--font-data);font-size:12px;color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:6px 12px}
+.back:hover{border-color:var(--muted)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(36px,5.6vw,60px);line-height:1.03;letter-spacing:-.015em;margin:10px 0 12px;text-wrap:balance}
+.deck{max-width:64ch;font-size:17px;line-height:1.55;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:6px;padding:12px 16px;background:var(--surface);display:grid;gap:2px}
+.stat .v{font-family:var(--font-data);font-size:26px;font-weight:500}.stat .l{font-size:13px;color:var(--muted)}
+.bar{display:block;height:8px;border:1px solid var(--fg);border-radius:2px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--fg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools button{appearance:none;cursor:pointer;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:7px 14px;font-family:var(--font-data);font-size:12px}
+.tools button:hover{border-color:var(--muted)}.tools button[aria-pressed="true"]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;font-family:var(--font-data);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 0 8px;gap:44px}
+.lanes span:last-child{text-align:left}.lanes span:first-child{text-align:right}
+.tl{display:grid;position:relative}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid var(--line);transform:translateX(-1px)}
+.yr{position:relative;justify-self:center;background:var(--bg);font-family:var(--font-display);font-weight:600;font-size:26px;padding:10px 16px;z-index:1}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:44px;position:relative;padding-block:6px}
+.row::after{content:"";position:absolute;left:50%;top:22px;width:12px;height:12px;border-radius:50%;background:var(--dc);transform:translateX(-50%);border:2px solid var(--bg);z-index:1}
+.ev{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--surface);display:grid;gap:3px;min-width:0}
+.ev.eu{grid-column:1;text-align:right;border-right:3px solid var(--eu)}
+.ev.inq{grid-column:2;border-left:3px solid var(--dc)}
+.ev .d{font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ev .t{font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.2}
+.ev p{margin:0;font-size:14px;color:var(--fg)}
+.ev .nm{font-family:var(--font-data);font-size:11px;display:flex;gap:6px;align-items:center}
+.ev.eu .nm{justify-content:flex-end}
+.ev .nm i{width:9px;height:9px;border-radius:50%;background:var(--dc);display:inline-block}
+.ev a{font-family:var(--font-data);font-size:11px;color:var(--fg)}
+.ev.future{border-style:dashed}
+.ev.mark{box-shadow:inset 0 0 0 2px var(--fg)}
+.row.hide{display:none}
+h3{font-family:var(--font-display);font-weight:600;font-size:26px;margin:0 0 10px}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.cluster{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--surface);display:grid;gap:2px}
+.cluster.open{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.cluster .cn{font-family:var(--font-data);font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.cluster .ct{font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.2}
+.cluster .cs{font-family:var(--font-data);font-size:12px}
+.cluster:not(.open){border-style:dashed}
+.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--surface)}
+.box h4{font-family:var(--font-data);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px;color:var(--muted);font-weight:500}
+.box ul{margin:0;padding-left:18px;display:grid;gap:6px}
+@media (max-width:759px){
+ .ev.eu::before{content:"Negoziato Ue";font-family:var(--font-data);font-size:11px;color:var(--muted)}
+ .lanes{display:none}.tl::before{left:8px}
+ .yr{justify-self:start;padding-left:30px}
+ .row{grid-template-columns:minmax(0,1fr);padding-left:30px;gap:0}.row::after{left:8px;top:20px}
+ .ev.eu,.ev.inq{grid-column:1;text-align:left}.ev.eu{border-right:1px solid var(--line);border-left:3px solid var(--eu)}
+ .ev.eu .nm{justify-content:flex-start}
+}
+</style></head><body>
+<div class="wrap">
+<header>
+<div class="top"><div class="eyebrow">Kiev Connection · Verso l’Europa</div><a class="back" href="kiev-connection.html">← Kiev Connection</a></div>
+<h1>La lunga strada verso l’Europa</h1>
+<p class="deck">Il negoziato per l’ingresso dell’Ucraina nell’Unione europea corre accanto alle inchieste anticorruzione. Bruxelles chiede la prova che la trasparenza non sia solo un obbligo da rispettare per ottenere finanziamenti.</p>
+</header>
+
+<section class="stats" aria-label="In cifre">
+<div class="stat"><span class="v">4 su 6</span><span class="l">cluster negoziali aperti</span></div>
+<div class="stat"><span class="v">24 su 33</span><span class="l">capitoli negoziali aperti</span></div>
+<div class="stat"><span class="v">15%</span><span class="l">delle misure completate nel primo mese della task force<span class="bar"><i style="width:15%"></i></span></span></div>
+<div class="stat"><span class="v">2028</span><span class="l">l’obiettivo di Kiev per chiudere i negoziati, senza garanzie da Bruxelles</span></div>
+</section>
+
+<section aria-label="Timeline">
+<div class="tools" role="group" aria-label="Filtro"><button type="button" data-f="all" aria-pressed="true">Tutto</button><button type="button" data-f="eu" aria-pressed="false">Solo negoziato Ue</button><button type="button" data-f="inq" aria-pressed="false">Solo inchieste</button></div>
+<div class="lanes" aria-hidden="true"><span>Negoziato Ue</span><span>Inchieste e potere</span></div>
+<div class="tl" id="tl"></div>
+</section>
+
+<section aria-label="Cluster"><h3>Dove siamo nei cluster</h3><div class="cl" id="cl"></div></section>
+
+<section aria-label="Richieste di Bruxelles"><h3>Che cosa chiede Bruxelles</h3>
+<div class="ask">
+<div class="box"><h4>Giustizia</h4><ul>
+<li>Completare le dieci riforme prioritarie concordate a dicembre 2025, ancora in gran parte da fare.</li>
+<li>Procedure più trasparenti per selezionare e valutare i magistrati, più garanzie di indipendenza, procure più efficaci.</li>
+<li>Rafforzare selezione e verifica dell’integrità dei giudici della Corte suprema, con esperti indipendenti.</li>
+<li>Cambiare le procedure di nomina e revoca del procuratore generale e di selezione dei dirigenti delle procure.</li></ul></div>
+<div class="box"><h4>Anticorruzione</h4><ul>
+<li>Nabu e Sapo devono poter indagare e autorizzare gli atti sui parlamentari senza il consenso del procuratore generale.</li>
+<li>Estendere le competenze della Nabu ai vertici dell’Ufficio presidenziale e alle amministrazioni regionali.</li>
+<li>Garanzie contro le interferenze di altre autorità, perizie forensi e intercettazioni indipendenti.</li>
+<li>Più funzionari obbligati alle dichiarazioni patrimoniali e verifiche migliori.</li>
+<li>Approvare la strategia anticorruzione 2026-2030 e ratificare la Convenzione Ocse contro la corruzione dei pubblici ufficiali stranieri.</li></ul></div>
+</div></section>
+</div>
+<script>
+(function(){
+var U={midas:'midas.html',dynasty:'dynasty.html',fg:'forrest-gump.html',themis:'themis.html',cartagine:'cartagine.html'};
+var N={M:'Midas',D:'Dynasty',F:'Forrest Gump',T:'Themis',C:'Cartagine',X:'Potere e magistratura'};
+var E=[
+['2022-02-28','28 feb 2022','eu','','La domanda di adesione','Quattro giorni dopo l’invasione russa su larga scala, Kiev presenta la domanda.'],
+['2022-06-01','Giu 2022','eu','','Paese candidato','L’Ucraina ottiene lo status di candidata.'],
+['2023-12-01','Dic 2023','eu','','Via libera ai negoziati','Il Consiglio europeo decide di avviarli.'],
+['2024-06-25','25 giu 2024','eu','','Si aprono i negoziati','Inaugurazione formale del negoziato.'],
+['2025-07-21','21 lug 2025','inq','X','Lo scontro sulla Nabu','Gli uomini del procuratore generale e dell’Sbu portano via computer e fascicoli dalla sede della Nabu. Il tentativo di subordinare Nabu e Sapo alla Procura provoca le proteste dell’estate.'],
+['2025-09-01','Set 2025','eu','','Screening concluso','Bruxelles ha verificato quanto leggi e istituzioni siano già conformi alle regole comunitarie: si può passare ai negoziati veri e propri.'],
+['2025-11-10','10 nov 2025','inq','M','Midas: le perquisizioni','La Nabu perquisisce gli appartamenti di Mindich, già in Israele.','midas'],
+['2025-11-28','28 nov 2025','inq','D','Yermak lascia','Perquisita la sua casa, lascia l’Ufficio del Presidente.','dynasty'],
+['2025-12-01','Dic 2025','eu','','Dieci riforme prioritarie','Concordate con le autorità ucraine sulla giustizia: oggi in gran parte da completare.'],
+['2026-01-31','31 gen 2026','inq','F','«Abbiamo paura della Nabu»','Intercettata, Mudra dice di temere Nabu e Sapo. Per l’accusa il gruppo cerca di controllarle.','fg'],
+['2026-02-15','15 feb 2026','inq','M','Halushchenko in carcere','Arrestato alla frontiera con la Polonia.','midas'],
+['2026-04-01','Apr 2026','eu','','Il programma per l’acquis','Adottato il programma nazionale per recepire l’intero patrimonio normativo comunitario.'],
+['2026-05-11','11 mag 2026','inq','D','Dynasty: Yermak indagato','Avviso di sospetto per il riciclaggio di 460 milioni di grivne.','dynasty'],
+['2026-06-15','15 giu 2026','eu','','Primo cluster: le fondamenta','Si apre il cluster più importante: giustizia, diritti fondamentali, sicurezza, appalti, controllo finanziario.','', 'mark'],
+['2026-06-29','22-29 giu 2026','inq','F','Forrest Gump: la cauzione','Contanti ripuliti in una banca per liberare Halushchenko.','fg'],
+['2026-07-14','14 lug 2026','eu','','Relazioni esterne','Aperto il secondo cluster.'],
+['2026-08-19','19 ago 2026','inq','F','Perquisita la vicecapo dell’Ufficio','Mudra rimossa in poche ore; è la terza inchiesta in dieci mesi a entrare in via Bankova.','fg'],
+['2026-09-05','5-15 set 2026','inq','C','Cartagine e la fuga del procuratore','Arrestato il vice procuratore generale; il procuratore Kravchenko lascia il paese.','cartagine'],
+['2026-10-13','13 ott 2026','eu','','Altri due cluster','Mercato interno, competitività e crescita inclusiva.'],
+['2026-10-14','Metà ott 2026','eu','','La task force Ue-Ucraina','Istituita per accelerare le riforme sui parametri dello Stato di diritto.'],
+['2026-11-04','4 nov 2026','eu','','Il rapporto sull’allargamento','La Commissione riconosce i progressi e conferma che le condizioni per gli ultimi due cluster sono soddisfatte. Chiede agli Stati di aprirli entro fine anno.','','mark'],
+['2026-11-04','4 nov 2026','inq','C','Cartagine, seconda fase','La Nabu arresta il generale Duka: gli uomini dell’Sbu le puntano contro i fucili.','cartagine'],
+['2026-12-04','4 dic 2026','eu','','La lettera di Koopman','Nel primo mese della task force solo il 15% delle misure: senza più impegno la tabella di marcia può slittare.',''],
+['2027-01-01','2027','eu','','La tabella di marcia','Priorità: parametri sullo Stato di diritto e possibile chiusura provvisoria di alcuni capitoli.','', 'future'],
+['2028-12-31','Fine 2028','eu','','L’obiettivo di Kiev','Concludere i negoziati: una scadenza non garantita da Bruxelles. Poi servono l’accordo degli Stati e la ratifica del trattato.','', 'future']
+];
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+E.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:(a[2]==='eu'?-1:1);});
+var h='',y='';
+E.forEach(function(e){var yr=e[0].slice(0,4);if(yr!==y){y=yr;h+='<div class="yr" data-y="'+yr+'">'+yr+'</div>';}
+var inq=e[2]==='inq',c=inq?'var(--c-'+e[3]+')':'var(--eu)';
+var link=e[6]&&U[e[6]]?'<a href="'+U[e[6]]+'">Apri la scheda →</a>':'';
+h+='<div class="row" data-l="'+e[2]+'" style="--dc:'+c+'"><div class="ev '+(inq?'inq':'eu')+(e[7]==='future'?' future':'')+(e[7]==='mark'?' mark':'')+'">'
++'<span class="d">'+esc(e[1])+'</span>'+(inq?'<span class="nm"><i></i>'+esc(N[e[3]])+'</span>':'')+'<span class="t">'+esc(e[4])+'</span><p>'+esc(e[5])+'</p>'+link+'</div></div>';});
+document.getElementById('tl').innerHTML=h;
+var CL=[['Cluster 1','Fondamenta','Aperto il 15 giugno 2026',1],['Cluster 2','Relazioni esterne','Aperto il 14 luglio 2026',1],['Cluster 3','Mercato interno','Aperto il 13 ottobre 2026',1],['Cluster 4','Competitività e crescita inclusiva','Aperto il 13 ottobre 2026',1],['Cluster 5','Agenda verde e connettività sostenibile','Da aprire: condizioni soddisfatte, serve l’accordo degli Stati',0],['Cluster 6','Risorse, agricoltura e coesione','Da aprire: condizioni soddisfatte, serve l’accordo degli Stati',0]];
+document.getElementById('cl').innerHTML=CL.map(function(c){return '<div class="cluster'+(c[3]?' open':'')+'"><span class="cn">'+c[0]+'</span><span class="ct">'+c[1]+'</span><span class="cs">'+(c[3]?'● ':'○ ')+c[2]+'</span></div>';}).join('');
+document.querySelector('.tools').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=b.getAttribute('data-f');
+document.querySelectorAll('.tools button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+document.querySelectorAll('.row').forEach(function(r){r.classList.toggle('hide',f!=='all'&&r.getAttribute('data-l')!==f);});
+document.querySelectorAll('.yr').forEach(function(y){var any=false,n=y.nextElementSibling;while(n&&n.classList.contains('row')){if(!n.classList.contains('hide'))any=true;n=n.nextElementSibling;}y.style.display=any?'':'none';});});
+})();
+</script></body></html>

@@ -1,0 +1,105 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Inchiesta Forrest Gump</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: elenco delle tappe a sinistra, la tappa scelta si apre a destra con persone coinvolte e rimando alla mappa. */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--fg:#14181E;--muted:#5A6270;--line:#D3D7DE;--tint:#FFFFFF;--cc:#17808A;
+--c-M:#C98A00;--c-D:#C0344B;--c-F:#17808A;--c-T:#7C57C2;--c-C:#2E69D6;
+--font-display:'Fraunces',Georgia,serif;--font-body:'IBM Plex Sans',system-ui,sans-serif;--font-data:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1217;--surface:#151A21;--fg:#E6E9ED;--muted:#9AA3B0;--line:#29303A;--tint:#1C222B;--cc:#3FC1CC;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1217;--surface:#151A21;--fg:#E6E9ED;--muted:#9AA3B0;--line:#29303A;--tint:#1C222B;--cc:#3FC1CC;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{font-family:var(--font-data);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--cc);display:inline-block}
+.back{font-family:var(--font-data);font-size:12px;color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:6px 12px}
+.back:hover{border-color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,6vw,64px);line-height:1.03;letter-spacing:-.015em;margin:10px 0 12px;text-wrap:balance}
+.deck{max-width:62ch;font-size:17px;line-height:1.55;margin:0}
+.fig{display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.fig .v{font-family:var(--font-data);font-size:24px;font-weight:500}.fig .l{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:20px;align-items:start}
+.rail{margin:0;padding:0;list-style:none;display:grid;gap:8px;position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}
+.rail button{appearance:none;width:100%;text-align:left;cursor:pointer;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:inherit;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+.rail button:hover{border-color:var(--muted)}
+.rail button[aria-pressed="true"]{border-color:var(--cc);box-shadow:inset 0 0 0 2px var(--cc)}
+.rail .n{font-family:var(--font-data);font-size:11px;border:1px solid var(--muted);border-radius:3px;padding:0 6px;color:var(--muted);grid-row:span 2;align-self:center}
+.rail .k{font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.rail .t{font-family:var(--font-display);font-weight:600;font-size:17px;line-height:1.2}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;display:grid;gap:14px;min-width:0}
+.panel .k{font-family:var(--font-data);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.panel h2{font-family:var(--font-display);font-weight:600;font-size:30px;line-height:1.1;margin:0;text-wrap:balance}
+.panel p{margin:0;max-width:68ch;font-size:16px;line-height:1.55}
+.note{border:1px solid var(--line);background:var(--tint);border-radius:4px;padding:12px 14px;font-size:14px;max-width:68ch}
+.note b{font-family:var(--font-data);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.quote{border-left:3px solid var(--cc);padding:2px 0 2px 14px;max-width:62ch}
+.quote q{font-family:var(--font-display);font-style:italic;font-size:21px;line-height:1.3;quotes:none;display:block}
+.quote small{font-family:var(--font-data);font-size:11px;color:var(--muted);display:block;margin-top:4px}
+.villas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.villa{border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:3px;background:var(--bg)}
+.villa.dash{border-style:dashed}
+.villa .vn{font-family:var(--font-data);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.villa .vw{font-family:var(--font-display);font-weight:600;font-size:18px}
+.villa .vt{font-size:13px;color:var(--muted)}
+.panel h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:6px 0 0}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pp{border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:4px;align-content:start;min-width:0;background:var(--bg)}
+.pp.ind{border-style:dashed}
+.pp .pn{font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.15}
+.pp .pr{font-size:13px;color:var(--muted)}
+.pp .ps{font-family:var(--font-data);font-size:11px;display:flex;gap:6px;align-items:center}.pp .ps svg{flex:none}
+.pp .tagi{font-family:var(--font-data);font-size:11px;color:var(--muted)}
+.pp a{font-family:var(--font-data);font-size:11px;color:var(--fg);margin-top:2px}
+.next{font-family:var(--font-data);font-size:12px;color:var(--muted)}
+.pn2{display:flex;gap:8px;flex-wrap:wrap}
+.pn2 button{appearance:none;cursor:pointer;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px 12px;font-family:var(--font-data);font-size:12px}
+.pn2 button:hover{border-color:var(--muted)}.pn2 button[disabled]{opacity:.35;cursor:default}
+.foot{font-family:var(--font-data);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot a{color:var(--fg)}
+@media (max-width:799px){.layout{grid-template-columns:minmax(0,1fr)}
+.rail{position:static;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rail button{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:8px 4px;gap:3px}
+.rail .n{grid-row:auto}.rail .t{display:none}.rail .k{font-size:10px;line-height:1.25}
+.pn2{flex-wrap:nowrap}.pn2 button{flex:1;padding:8px 6px}.panel{padding:18px}}
+</style></head><body>
+<div class="wrap">
+<header>
+<div class="top"><div class="eyebrow"><span class="dot"></span>Kiev Connection · Inchiesta · ago 2026</div><a class="back" href="kiev-connection.html#forrest-gump">← Kiev Connection</a></div>
+<h1>Forrest Gump</h1>
+<p class="deck">Come sono stati ripuliti 150 milioni di grivne in contanti per pagare la cauzione di Halushchenko, e che cosa dicono le intercettazioni sull’Ufficio del Presidente.</p>
+<div class="fig"><span class="v">150 mln UAH</span><span class="l">2,7 mln €, in contanti, giugno 2026</span></div>
+</header>
+<div class="layout"><ol class="rail" id="rail" aria-label="Le tappe"></ol><section class="panel" id="panel" aria-live="polite"></section></div>
+<div class="foot"><span>Fonte: da collegare</span><a href="kiev-connection.html#forrest-gump">Tutte le persone in Kiev Connection →</a></div>
+</div>
+<script>
+(function(){
+var HUB='kiev-connection.html';
+var CFG={"stages": [{"k": "15 feb 2026", "t": "L’arresto", "body": ["Il 15 febbraio l’ex ministro dell’Energia sale su un treno notturno diretto in Polonia, con un biglietto di sola andata, ed è arrestato alla frontiera. È indagato nel caso Midas.", "Nelle intercettazioni lo chiamano «il soldato Ryan». «Forrest Gump» è il nome che gli dà chi deve farlo uscire di galera: dalle mazzette di Midas, per gli inquirenti, 7,4 milioni di dollari finiscono su conti ad Anguilla, mentre 1,3 milioni di franchi e 2,4 milioni di euro arrivano in contanti alla famiglia in Svizzera, usati per studi da circa 200mila dollari l’anno."], "quote": ["«Solo un deficiente può intestare ai propri figli denaro rubato e con quello pagare i loro studi.»", "Halushchenko, secondo le intercettazioni"], "ppl": ["halushchenko"]}, {"k": "Giugno 2026", "t": "La colletta che non parte", "body": ["L’Alta Corte anticorruzione ha fissato la cauzione a 150 milioni di grivne. A giugno la colletta per pagarla ancora stenta. Dopo quattro mesi di cella qualcuno teme che l’ex ministro possa cominciare a parlare. Così la macchina si mette in moto.", "Secondo la Sapo parte del denaro viene consegnata da Mindich, ricercato e in Israele: in aula la difesa di Stupak riferisce che il 9 giugno avrebbe consegnato contanti a Mudra per la cauzione."], "ppl": ["halushchenko", "mindich", "mudra"]}, {"k": "22-24 giu", "t": "Il contante", "body": ["Per la Nabu è denaro «frutto di attività criminali» e va ripulito. Dal 22 al 24 giugno, scrivono gli inquirenti nel decreto di perquisizione, viene registrato «il trasporto sistematico giornaliero di denaro in contanti in quantità particolarmente ingenti, in sacchi e scatole, da parte di persone non identificate collegate all’Ufficio del Presidente» verso i locali di quattro società.", "Una è dell’imprenditore ed ex parlamentare Mykytas. Le altre tre appartengono a persone vicine a lui: scatole cinesi del «centro di conversione» che ricicla le banconote. Poi 83 milioni devono passare attraverso una banca."], "quote": ["«Li faremo uscire con documenti falsi.»", "Intercettazione, sul passaggio dalle società alla banca"], "ppl": ["mykytas", "stolar"]}, {"k": "Giugno 2026", "t": "La banca", "body": ["Sense Bank è una delle principali banche del paese. Secondo gli investigatori Mudra, giurista d’affari con un passato ai vertici del settore bancario, ha ricevuto da «persone non identificate dell’Ufficio del presidente» il compito di prenderne il controllo «per impedire che lo facessero altre strutture di potere». L’iniziativa sarebbe stata sostenuta dai vertici dell’istituto, Stupak e Hladyshenko.", "Il 16 giugno l’intermediario Yelizarov riferisce a Mykytas che i pagamenti saranno elaborati a mano, con il sistema di monitoraggio messo «in manutenzione». La dirigente anti-riciclaggio Snihur tenta di fermare le prime transazioni, poi viene ricondotta «a più miti consigli»."], "notes": [["Sense Bank", "La banca è stata nazionalizzata nel luglio 2023. L’uso della banca per riciclare il denaro è l’accusa dell’inchiesta, non un fatto accertato."]], "ppl": ["mudra", "stupak", "hladyshenko", "yelizarov", "snihur"]}, {"k": "29 giu", "t": "La cauzione è pagata", "body": ["Il 28 giugno Mudra e Stupak parlano al telefono del denaro che sta transitando. Il 29 giugno 2026, annota la Nabu, Halushchenko viene scarcerato dopo il versamento di 150 milioni di grivne.", "Stupak, Hladyshenko e Snihur vengono rimossi."], "quote": ["«Tutto a posto, tutto a posto. Questa prima parte è già stata accumulata, domani sarà tutto pronto.»", "Mudra a Stupak, 28 giugno"], "ppl": ["halushchenko", "stupak", "hladyshenko", "snihur"]}, {"k": "19-25 ago", "t": "Le perquisizioni", "body": ["Il 19 agosto, nelle prime ore del mattino, la Nabu bussa alla porta di Mudra e perquisisce anche i suoi uffici di vicecapo dell’Ufficio di Zelensky. Il presidente la rimuove in poche ore. È la terza inchiesta in dieci mesi che entra in via Bankova 11, il quartier generale del potere.", "Tra i destinatari del decreto ci sono Mykytas e Stolar, deputato eletto con OPZZh e oggi nel gruppo «Restoration of Ukraine». Dubovyk viene arrestato il 22. Il 25 Mudra finisce in carcere con una cauzione da 20 milioni di grivne (445mila dollari): uscirà l’8 ottobre dopo averla pagata."], "ppl": ["mudra", "mykytas", "stolar", "dubovyk"]}, {"k": "Gen-giu 2026", "t": "Controllare la Nabu", "body": ["Il 31 gennaio 2026 Mudra dice di avere «una paura tremenda» di Nabu e Sapo: prima era possibile sapere cosa accadeva nelle altre forze investigative, ora no. Il gruppo, annotano i magistrati, tenta di inserire persone controllate dentro l’organismo, per esempio con l’elezione del Consiglio pubblico di controllo il 9 giugno, che fallisce. Si discute anche di un successore per Klymenko, capo della Sapo."], "quote": ["«La corruzione deve essere sistematizzata e controllata, non bisogna combatterla.» «E guidarla!»", "Mudra riferisce le parole di un alto funzionario dell’Ufficio; l’imprenditore Mykytas completa la frase"], "ppl": ["mudra", "mykytas"]}, {"k": "8-17 giu", "t": "Chi è «Kyrylo»", "body": ["I magistrati mantengono il riserbo sul dirigente di via Bankova al quale si rivolge Mudra. Nelle intercettazioni compare un funzionario dell’Ufficio presidenziale chiamato «Kyrylo». L’8 giugno Mudra riferisce una richiesta del «rifugiato israeliano, cioè Timur»: prendere il controllo di Sense Bank. Il 17 giugno Mykytas dice che Mindich avrebbe portato i contanti di persona a «Kyrylo Olekseevich».", "Il patronimico è quello di Kyrylo Budanov, che ha preso il posto di Yermak alla guida dell’Ufficio. Il testo giornalistico lo indica come una pista più forte di una suggestione; Budanov non risulta indagato."], "notes": [["Da maneggiare con cautela", "L’identificazione di «Kyrylo» non è confermata dai magistrati. La prima intercettazione citata, dell’8 giugno, è stata pubblicata soltanto dal sito Hromadske."]], "ppl": ["budanov", "mindich"]}], "people": {"halushchenko": {"name": "Herman Halushchenko", "role": "Ex ministro dell’Energia; ministro della Giustizia alle prime perquisizioni", "st": "CAU", "stx": "Libero su cauzione dal 29 giugno 2026", "hub": "halushchenko"}, "mindich": {"name": "Timur Mindich", "role": "Imprenditore, ex socio di Zelensky", "st": "LAT", "stx": "Latitante in Israele, ricercato", "hub": "mindich"}, "mudra": {"name": "Iryna Mudra", "role": "Ex vicecapo dell’Ufficio del Presidente", "st": "CAU", "stx": "Libera su cauzione dall’8 ottobre", "hub": "mudra"}, "mykytas": {"name": "Maksym Mykytas", "role": "Imprenditore ed ex deputato della Verkhovna Rada", "st": "CUS", "stx": "In custodia cautelare (può uscire su cauzione)", "hub": "mykytas"}, "stolar": {"name": "Vadym Stolar", "role": "Deputato della Verkhovna Rada", "st": "VER", "stx": "Posizione da verificare", "hub": "stolar"}, "stupak": {"name": "Oleksiy Stupak", "role": "Presidente del consiglio di amministrazione di Sense Bank", "st": "ACC", "stx": "Accusato di riciclaggio, rimosso", "hub": "stupak"}, "hladyshenko": {"name": "Mykola Hladyshenko", "role": "Presidente del consiglio di sorveglianza di Sense Bank", "st": "ACC", "stx": "Accusato di riciclaggio, rimosso", "hub": "hladyshenko"}, "yelizarov": {"name": "Valentyn Yelizarov", "role": "«L’intermediario» tra Mykytas e Stupak, secondo i pm", "st": "VER", "stx": "Posizione da verificare"}, "snihur": {"name": "Liudmyla Snihur", "role": "Dirigente del Dipartimento Anti-riciclaggio di Sense Bank", "st": "VER", "stx": "Posizione da verificare (rimossa)"}, "dubovyk": {"name": "Viktor Dubovyk", "role": "Capo della Direzione per la politica giuridica dell’Ufficio del Presidente", "st": "CAU", "stx": "Libero su cauzione", "hub": "dubovyk"}, "budanov": {"name": "Kyrylo Budanov", "role": "Capo dell’Ufficio del Presidente, successore di Yermak", "st": "NON", "stx": "Non indagato", "hub": "budanov"}}};
+var ST={CUS:{w:3.5,dash:'',cap:''},CAU:{w:2.5,dash:'7 5'},ACC:{w:1.8,dash:'2.5 3'},LAT:{w:3.5,dash:'0.1 6',cap:'round'},NON:{w:1,dash:''},VER:{w:0,dash:''}};
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function icon(k){var d=ST[k],r=d.w?'<circle cx="13" cy="13" r="11" fill="none" stroke="var(--fg)" stroke-width="'+d.w+'"'+(d.dash?' stroke-dasharray="'+d.dash+'"':'')+(d.cap?' stroke-linecap="'+d.cap+'"':'')+'/>':'';
+return '<svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true">'+r+'<circle cx="13" cy="13" r="6" style="fill:var(--cc)"/></svg>';}
+var cur=0,rail=document.getElementById('rail'),panel=document.getElementById('panel');
+function renderRail(){rail.innerHTML=CFG.stages.map(function(s,i){return '<li><button type="button" data-i="'+i+'" aria-pressed="'+(i===cur)+'"><span class="n">'+(i+1)+'</span><span class="k">'+esc(s.k)+'</span><span class="t">'+esc(s.t)+'</span></button></li>';}).join('');}
+function renderPanel(){var s=CFG.stages[cur],h='<div class="k">Tappa '+(cur+1)+' di '+CFG.stages.length+' · '+esc(s.k)+'</div><h2>'+esc(s.t)+'</h2>';
+(s.body||[]).forEach(function(p){h+='<p>'+esc(p)+'</p>';});
+if(s.villas){h+='<div class="villas">'+s.villas.map(function(v){return '<div class="villa'+(v.dash?' dash':'')+'"><span class="vn">'+esc(v.n)+'</span><span class="vw">'+esc(v.w)+'</span><span class="vt">'+esc(v.t)+'</span></div>';}).join('')+'</div>';}
+if(s.quote) h+='<div class="quote"><q>'+esc(s.quote[0])+'</q><small>'+esc(s.quote[1])+'</small></div>';
+(s.notes||[]).forEach(function(n){h+='<div class="note"><b>'+esc(n[0])+'</b>'+esc(n[1])+'</div>';});
+if(s.next) h+='<div class="next">'+esc(s.next)+'</div>';
+if(s.ppl&&s.ppl.length){h+='<h3>Chi compare in questa tappa</h3><div class="ppl">';
+s.ppl.forEach(function(id){var p=CFG.people[id];if(!p)return;
+h+='<div class="pp'+(p.ind?' ind':'')+'"><div class="pn">'+esc(p.name)+'</div><div class="pr">'+esc(p.role)+'</div><div class="ps">'+icon(p.st)+esc(p.stx)+'</div>'+(p.ind?'<div class="tagi">'+esc(p.ind)+'</div>':'')+(p.hub?'<a href="'+HUB+'#'+p.hub+'">Nella mappa</a>':'')+'</div>';});h+='</div>';}
+h+='<div class="pn2"><button type="button" data-d="-1"'+(cur===0?' disabled':'')+'>← Tappa precedente</button><button type="button" data-d="1"'+(cur===CFG.stages.length-1?' disabled':'')+'>Tappa successiva →</button></div>';
+panel.innerHTML=h;}
+function go(i){cur=Math.max(0,Math.min(CFG.stages.length-1,i));renderRail();renderPanel();}
+renderRail();renderPanel();
+rail.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.getAttribute('data-i'));});
+panel.addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;go(cur+ +b.getAttribute('data-d'));
+if(window.matchMedia('(max-width:799px)').matches)panel.scrollIntoView({block:'start',behavior:'smooth'});});
+rail.addEventListener('keydown',function(e){var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;if(!d)return;e.preventDefault();go(cur+d);var nb=rail.querySelector('button[data-i="'+cur+'"]');if(nb)nb.focus();});
+})();
+</script></body></html>

@@ -1,0 +1,105 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Inchiesta Midas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: elenco delle tappe a sinistra, la tappa scelta si apre a destra con persone coinvolte e rimando alla mappa. */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--fg:#14181E;--muted:#5A6270;--line:#D3D7DE;--tint:#FFFFFF;--cc:#C98A00;
+--c-M:#C98A00;--c-D:#C0344B;--c-F:#17808A;--c-T:#7C57C2;--c-C:#2E69D6;
+--font-display:'Fraunces',Georgia,serif;--font-body:'IBM Plex Sans',system-ui,sans-serif;--font-data:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1217;--surface:#151A21;--fg:#E6E9ED;--muted:#9AA3B0;--line:#29303A;--tint:#1C222B;--cc:#F0B429;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1217;--surface:#151A21;--fg:#E6E9ED;--muted:#9AA3B0;--line:#29303A;--tint:#1C222B;--cc:#F0B429;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{font-family:var(--font-data);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--cc);display:inline-block}
+.back{font-family:var(--font-data);font-size:12px;color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:6px 12px}
+.back:hover{border-color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,6vw,64px);line-height:1.03;letter-spacing:-.015em;margin:10px 0 12px;text-wrap:balance}
+.deck{max-width:62ch;font-size:17px;line-height:1.55;margin:0}
+.fig{display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.fig .v{font-family:var(--font-data);font-size:24px;font-weight:500}.fig .l{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:20px;align-items:start}
+.rail{margin:0;padding:0;list-style:none;display:grid;gap:8px;position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}
+.rail button{appearance:none;width:100%;text-align:left;cursor:pointer;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:inherit;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+.rail button:hover{border-color:var(--muted)}
+.rail button[aria-pressed="true"]{border-color:var(--cc);box-shadow:inset 0 0 0 2px var(--cc)}
+.rail .n{font-family:var(--font-data);font-size:11px;border:1px solid var(--muted);border-radius:3px;padding:0 6px;color:var(--muted);grid-row:span 2;align-self:center}
+.rail .k{font-family:var(--font-data);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.rail .t{font-family:var(--font-display);font-weight:600;font-size:17px;line-height:1.2}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;display:grid;gap:14px;min-width:0}
+.panel .k{font-family:var(--font-data);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.panel h2{font-family:var(--font-display);font-weight:600;font-size:30px;line-height:1.1;margin:0;text-wrap:balance}
+.panel p{margin:0;max-width:68ch;font-size:16px;line-height:1.55}
+.note{border:1px solid var(--line);background:var(--tint);border-radius:4px;padding:12px 14px;font-size:14px;max-width:68ch}
+.note b{font-family:var(--font-data);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.quote{border-left:3px solid var(--cc);padding:2px 0 2px 14px;max-width:62ch}
+.quote q{font-family:var(--font-display);font-style:italic;font-size:21px;line-height:1.3;quotes:none;display:block}
+.quote small{font-family:var(--font-data);font-size:11px;color:var(--muted);display:block;margin-top:4px}
+.villas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.villa{border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:3px;background:var(--bg)}
+.villa.dash{border-style:dashed}
+.villa .vn{font-family:var(--font-data);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.villa .vw{font-family:var(--font-display);font-weight:600;font-size:18px}
+.villa .vt{font-size:13px;color:var(--muted)}
+.panel h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:6px 0 0}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pp{border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:4px;align-content:start;min-width:0;background:var(--bg)}
+.pp.ind{border-style:dashed}
+.pp .pn{font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.15}
+.pp .pr{font-size:13px;color:var(--muted)}
+.pp .ps{font-family:var(--font-data);font-size:11px;display:flex;gap:6px;align-items:center}.pp .ps svg{flex:none}
+.pp .tagi{font-family:var(--font-data);font-size:11px;color:var(--muted)}
+.pp a{font-family:var(--font-data);font-size:11px;color:var(--fg);margin-top:2px}
+.next{font-family:var(--font-data);font-size:12px;color:var(--muted)}
+.pn2{display:flex;gap:8px;flex-wrap:wrap}
+.pn2 button{appearance:none;cursor:pointer;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px 12px;font-family:var(--font-data);font-size:12px}
+.pn2 button:hover{border-color:var(--muted)}.pn2 button[disabled]{opacity:.35;cursor:default}
+.foot{font-family:var(--font-data);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot a{color:var(--fg)}
+@media (max-width:799px){.layout{grid-template-columns:minmax(0,1fr)}
+.rail{position:static;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rail button{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:8px 4px;gap:3px}
+.rail .n{grid-row:auto}.rail .t{display:none}.rail .k{font-size:10px;line-height:1.25}
+.pn2{flex-wrap:nowrap}.pn2 button{flex:1;padding:8px 6px}.panel{padding:18px}}
+</style></head><body>
+<div class="wrap">
+<header>
+<div class="top"><div class="eyebrow"><span class="dot"></span>Kiev Connection · Inchiesta · nov 2025</div><a class="back" href="kiev-connection.html#midas">← Kiev Connection</a></div>
+<h1>Midas</h1>
+<p class="deck">Il primo terremoto: tangenti sugli appalti di Energoatom, l’azienda statale del nucleare, e un sistema che arriva fino al cerchio di Zelensky.</p>
+<div class="fig"><span class="v">100 mln $</span><span class="l">di tangenti, il 10-15% dei contratti</span></div>
+</header>
+<div class="layout"><ol class="rail" id="rail" aria-label="Le tappe"></ol><section class="panel" id="panel" aria-live="polite"></section></div>
+<div class="foot"><span>Fonte: da collegare</span><a href="kiev-connection.html#midas">Tutte le persone in Kiev Connection →</a></div>
+</div>
+<script>
+(function(){
+var HUB='kiev-connection.html';
+var CFG={"stages": [{"k": "Il sistema", "t": "Le tangenti di Energoatom", "body": ["Il nome viene dal re che trasformava in oro tutto ciò che toccava. Al centro c’è Energoatom, l’azienda statale per l’energia nucleare, diventata il nucleo di un sistema di tangenti sfruttato da funzionari ed esponenti del governo per riciclare denaro e trarre vantaggi illeciti.", "Secondo gli inquirenti, sette indagati incassavano una percentuale tra il 10 e il 15% del valore dei contratti stipulati dagli appaltatori con l’agenzia statale: il giro ammonta a cento milioni di dollari."], "notes": [["Le cifre", "I documenti più recenti parlano di 111 milioni di dollari e 12 milioni di euro. Da allineare con il «cento milioni» usato altrove."]], "ppl": ["mindich", "tsukerman", "myroniuk", "basov", "derkach"]}, {"k": "15 mesi", "t": "L’indagine", "body": ["Gli investigatori di Nabu e Sapo lavorano per quindici mesi e raccolgono oltre mille ore di intercettazioni. Il settore coinvolto non è solo l’energia: per un pm della Sapo il filone tocca anche gli acquisti della difesa.", "Myroniuk e Basov, scrivono gli inquirenti, avevano «preso il controllo di tutti gli acquisti della società». Mindich era, per loro, il «direttore d’orchestra»."], "ppl": ["myroniuk", "basov", "mindich"]}, {"k": "10 nov 2025", "t": "Le perquisizioni", "body": ["All’alba del 10 novembre 2025 la Nabu perquisisce per dodici ore quattro appartamenti di Mindich a Kiev. Lui è già lontano: ha lasciato l’Ucraina e vola a Tel Aviv. Sia lui sia Tsukerman sono cittadini israeliani con doppio passaporto e hanno potuto lasciare il paese prima dei raid.", "Il giorno dopo, un pm della Sapo dice all’Alta Corte anticorruzione che sono stati accertati i fatti relativi all’attività criminale di Mindich nel settore della difesa «attraverso l’influenza esercitata sull’allora ministro Umerov». Umerov non è indagato."], "ppl": ["mindich", "tsukerman", "umerov"]}, {"k": "Nov 2025", "t": "Le dimissioni", "body": ["L’inchiesta provoca le dimissioni della ministra dell’Energia e del ministro della Giustizia. Il 28 novembre la Nabu perquisisce la casa di Yermak, che lascia l’incarico di capo dell’Ufficio del Presidente: per anni il più stretto collaboratore di Zelensky, ex socio e amico.", "Assediato dalle critiche e dalla pressione politica, Zelensky chiede ai funzionari di collaborare. Altri alti funzionari sono raggiunti da avvisi di sospetto."], "ppl": ["halushchenko", "hrynchuk", "yermak", "chernyshov"]}, {"k": "15 feb 2026", "t": "Halushchenko in carcere", "body": ["Il 15 febbraio 2026 l’ex ministro sale su un treno notturno diretto in Polonia, con un biglietto di sola andata, e viene arrestato alla frontiera. Per gli inquirenti avrebbe permesso al gruppo di controllare i flussi finanziari di Energoatom.", "La storia della sua cauzione, pagata a giugno con soldi ripuliti, è l’inchiesta Forrest Gump."], "next": "Il filone di Halushchenko prosegue in Forrest Gump.", "ppl": ["halushchenko"]}, {"k": "Oggi", "t": "Dopo un anno", "body": ["A novembre l’Alta Corte anticorruzione, dopo quasi un anno di detenzione, ha attenuato la misura per Myroniuk: ora è agli arresti domiciliari con il braccialetto elettronico. A luglio Basov, nome in codice «Tenor», è stato accusato di aver riciclato tra il 2023 e il 2025 trenta milioni di grivne, convertiti in criptovalute per comprare Mercedes e immobili fino a Bali.", "Halushchenko non ha più il braccialetto, ma non può lasciare Kiev. Sull’estradizione di Mindich non c’è risposta da Israele: «Siamo in attesa di un riscontro», ha detto il capo della Sapo, Oleksandr Klymenko. È stata fatta giustizia, ma non contro tutti gli indagati."], "ppl": ["myroniuk", "basov", "halushchenko", "mindich"]}], "people": {"mindich": {"name": "Timur Mindich", "role": "Imprenditore, ex socio di Zelensky", "st": "LAT", "stx": "Latitante in Israele, ricercato", "hub": "mindich"}, "tsukerman": {"name": "Oleksandr Tsukerman", "role": "Collaboratore di Mindich", "st": "VER", "stx": "Posizione da verificare", "hub": "tsukerman"}, "myroniuk": {"name": "Ihor Myroniuk", "role": "Ex consigliere del ministro dell’Energia, ex vice capo del Fondo per la proprietà statale", "st": "CUS", "stx": "Arresti domiciliari con braccialetto (da novembre)", "hub": "myroniuk"}, "basov": {"name": "Dmytro Basov", "role": "Ex procuratore, ex capo della sicurezza fisica di Energoatom", "st": "ACC", "stx": "Accusato di corruzione e riciclaggio", "hub": "basov"}, "derkach": {"name": "Andriy Derkach", "role": "Ex parlamentare, fuggito in Russia nel 2022, oggi senatore alla Duma", "st": "LAT", "stx": "In Russia", "hub": "derkach"}, "umerov": {"name": "Rustem Umerov", "role": "Segretario del Consiglio per la sicurezza nazionale", "st": "NON", "stx": "Non indagato", "hub": "umerov"}, "halushchenko": {"name": "Herman Halushchenko", "role": "Ex ministro dell’Energia; ministro della Giustizia alle prime perquisizioni", "st": "CAU", "stx": "Libero su cauzione dal 29 giugno 2026", "hub": "halushchenko"}, "hrynchuk": {"name": "Svitlana Hrynchuk", "role": "Ministra dell’Energia alle prime perquisizioni", "st": "VER", "stx": "Posizione da verificare (rimossa dall’incarico)", "hub": "hrynchuk"}, "yermak": {"name": "Andrii Yermak", "role": "Ex capo dell’Ufficio del Presidente", "st": "CAU", "stx": "Libero su cauzione", "hub": "yermak"}, "chernyshov": {"name": "Oleksii Chernyshov", "role": "Ex vicepremier ed ex ministro dei Territori", "st": "ACC", "stx": "Indagato", "hub": "chernyshov"}}};
+var ST={CUS:{w:3.5,dash:'',cap:''},CAU:{w:2.5,dash:'7 5'},ACC:{w:1.8,dash:'2.5 3'},LAT:{w:3.5,dash:'0.1 6',cap:'round'},NON:{w:1,dash:''},VER:{w:0,dash:''}};
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function icon(k){var d=ST[k],r=d.w?'<circle cx="13" cy="13" r="11" fill="none" stroke="var(--fg)" stroke-width="'+d.w+'"'+(d.dash?' stroke-dasharray="'+d.dash+'"':'')+(d.cap?' stroke-linecap="'+d.cap+'"':'')+'/>':'';
+return '<svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true">'+r+'<circle cx="13" cy="13" r="6" style="fill:var(--cc)"/></svg>';}
+var cur=0,rail=document.getElementById('rail'),panel=document.getElementById('panel');
+function renderRail(){rail.innerHTML=CFG.stages.map(function(s,i){return '<li><button type="button" data-i="'+i+'" aria-pressed="'+(i===cur)+'"><span class="n">'+(i+1)+'</span><span class="k">'+esc(s.k)+'</span><span class="t">'+esc(s.t)+'</span></button></li>';}).join('');}
+function renderPanel(){var s=CFG.stages[cur],h='<div class="k">Tappa '+(cur+1)+' di '+CFG.stages.length+' · '+esc(s.k)+'</div><h2>'+esc(s.t)+'</h2>';
+(s.body||[]).forEach(function(p){h+='<p>'+esc(p)+'</p>';});
+if(s.villas){h+='<div class="villas">'+s.villas.map(function(v){return '<div class="villa'+(v.dash?' dash':'')+'"><span class="vn">'+esc(v.n)+'</span><span class="vw">'+esc(v.w)+'</span><span class="vt">'+esc(v.t)+'</span></div>';}).join('')+'</div>';}
+if(s.quote) h+='<div class="quote"><q>'+esc(s.quote[0])+'</q><small>'+esc(s.quote[1])+'</small></div>';
+(s.notes||[]).forEach(function(n){h+='<div class="note"><b>'+esc(n[0])+'</b>'+esc(n[1])+'</div>';});
+if(s.next) h+='<div class="next">'+esc(s.next)+'</div>';
+if(s.ppl&&s.ppl.length){h+='<h3>Chi compare in questa tappa</h3><div class="ppl">';
+s.ppl.forEach(function(id){var p=CFG.people[id];if(!p)return;
+h+='<div class="pp'+(p.ind?' ind':'')+'"><div class="pn">'+esc(p.name)+'</div><div class="pr">'+esc(p.role)+'</div><div class="ps">'+icon(p.st)+esc(p.stx)+'</div>'+(p.ind?'<div class="tagi">'+esc(p.ind)+'</div>':'')+(p.hub?'<a href="'+HUB+'#'+p.hub+'">Nella mappa</a>':'')+'</div>';});h+='</div>';}
+h+='<div class="pn2"><button type="button" data-d="-1"'+(cur===0?' disabled':'')+'>← Tappa precedente</button><button type="button" data-d="1"'+(cur===CFG.stages.length-1?' disabled':'')+'>Tappa successiva →</button></div>';
+panel.innerHTML=h;}
+function go(i){cur=Math.max(0,Math.min(CFG.stages.length-1,i));renderRail();renderPanel();}
+renderRail();renderPanel();
+rail.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.getAttribute('data-i'));});
+panel.addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;go(cur+ +b.getAttribute('data-d'));
+if(window.matchMedia('(max-width:799px)').matches)panel.scrollIntoView({block:'start',behavior:'smooth'});});
+rail.addEventListener('keydown',function(e){var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;if(!d)return;e.preventDefault();go(cur+d);var nb=rail.querySelector('button[data-i="'+cur+'"]');if(nb)nb.focus();});
+})();
+</script></body></html>
