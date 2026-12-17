@@ -1,4 +1,52 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Inchiesta Themis</title>
+<!doctype html><html lang="it"><head>
+<script>
+(function(){
+  var H="5ae9a6975042636bced9f7c1147dbaba842ff5195f82bce1aea1e9a180c53e1b", K="kc_pwd_ok";
+  function ok(){ try{ if(localStorage.getItem(K)===H) return true; }catch(e){} try{ if(sessionStorage.getItem(K)===H) return true; }catch(e){} return false; }
+  if(ok()) return;
+  window.__kcLocked=true;
+  var de=document.documentElement; de.className+=" kc-lock";
+  var st=document.createElement("style"); st.textContent="html.kc-lock body{visibility:hidden!important}html.kc-lock{overflow:hidden}#kcg{position:fixed;inset:0;z-index:2147483647;background:#E9ECF0;color:#14181E;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'IBM Plex Sans',system-ui,sans-serif;visibility:visible}@media (prefers-color-scheme:dark){#kcg{background:#0A0D11;color:#E6E9ED}}#kcg form{width:min(360px,100%)}#kcg h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:34px;line-height:1.05;margin:0 0 6px}#kcg p{margin:0 0 16px;font-size:15px;opacity:.75}#kcg input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:0;border-radius:3px;background:rgba(127,127,127,.18);color:inherit;outline:none}#kcg input:focus{box-shadow:0 0 0 2px currentColor}#kcg button{margin-top:10px;width:100%;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:13px;padding:12px;border:0;border-radius:3px;background:#14181E;color:#fff;cursor:pointer}@media (prefers-color-scheme:dark){#kcg button{background:#E6E9ED;color:#0A0D11}}#kcg .e{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:12px;color:#C0344B;min-height:18px;margin-top:8px}";
+  (document.head||de).appendChild(st);
+  function sha256(ascii){
+    function rr(v,a){return (v>>>a)|(v<<(32-a));}
+    var mp=Math.pow,mw=mp(2,32),i,j,res="",words=[],al=ascii.length*8,hash=[],k=[],pc=0,comp={};
+    for(var c=2;pc<64;c++){ if(!comp[c]){ for(i=0;i<313;i+=c) comp[i]=c; hash[pc]=(mp(c,.5)*mw)|0; k[pc++]=(mp(c,1/3)*mw)|0; } }
+    ascii+="\x80"; while(ascii.length%64-56) ascii+="\x00";
+    for(i=0;i<ascii.length;i++){ j=ascii.charCodeAt(i); words[i>>2]|=j<<((3-i)%4)*8; }
+    words[words.length]=((al/mw)|0); words[words.length]=al;
+    for(j=0;j<words.length;){
+      var w=words.slice(j,j+=16), old=hash; hash=hash.slice(0,8);
+      for(i=0;i<64;i++){
+        var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+        var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+        var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+        hash=[(t1+t2)|0].concat(hash); hash[4]=(hash[4]+t1)|0;
+      }
+      for(i=0;i<8;i++) hash[i]=(hash[i]+old[i])|0;
+    }
+    for(i=0;i<8;i++) for(j=3;j+1;j--){ var b=(hash[i]>>(j*8))&255; res+=((b<16)?0:"")+b.toString(16); }
+    return res;
+  }
+  function sha256u(s){ return sha256(unescape(encodeURIComponent(s))); }
+  function build(){
+    var g=document.createElement("div"); g.id="kcg";
+    g.innerHTML='<form autocomplete="off"><h1>Kiev Connection</h1><p>Contenuto riservato. Inserisci la password per aprirlo.</p><input type="password" id="kcp" placeholder="Password" aria-label="Password" autocomplete="current-password"><button type="submit">Apri</button><div class="e" id="kce" role="alert"></div></form>';
+    de.appendChild(g);
+    var f=g.querySelector("form"), inp=g.querySelector("#kcp"), er=g.querySelector("#kce");
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      if(sha256u(inp.value.trim())===H){
+        try{localStorage.setItem(K,H);}catch(x){} try{sessionStorage.setItem(K,H);}catch(x){}
+        window.__kcLocked=false; de.className=de.className.replace(/\s*kc-lock/g,""); g.parentNode.removeChild(g); st.parentNode.removeChild(st);
+        try{ document.dispatchEvent(new Event("kc-unlock")); }catch(x){}
+      } else { er.textContent="Password errata."; inp.select(); }
+    });
+    setTimeout(function(){inp.focus();},50);
+  }
+  if(document.body||document.readyState!=="loading") build(); else document.addEventListener("DOMContentLoaded",build);
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Inchiesta Themis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
